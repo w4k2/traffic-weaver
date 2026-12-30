@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.5.5](https://github.com/w4k2/traffic-weaver/compare/v1.5.4...v1.5.5) (2026-12-30)
+
+
+### Bug Fixes
+
+* **match:** restore integral matching on current NumPy ([b6df5c1](https://github.com/w4k2/traffic-weaver/commit/b6df5c174892ca668fab985ffd861cac631cd2ab))
+
 ## [1.5.4](https://github.com/w4k2/traffic-weaver/compare/v1.5.3...v1.5.4) (2024-11-26)
 
 ## [1.5.3](https://github.com/w4k2/traffic-weaver/compare/v1.5.2...v1.5.3) (2024-10-10)
