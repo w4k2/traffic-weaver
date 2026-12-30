@@ -6,7 +6,7 @@ from pytest import approx
 from traffic_weaver.match import (_integral_matching_stretch,
                                   _interval_integral_matching_stretch,
                                   integral_matching_reference_stretch, )
-from traffic_weaver.sorted_array_utils import rectangle_integral
+from traffic_weaver.sorted_array_utils import rectangle_integral, trapezoid_integral
 
 
 @pytest.fixture
@@ -22,7 +22,7 @@ def x():
 @pytest.mark.parametrize("expected_integral", [10, 23.25, 30])
 def test_integral_matching_stretch(expected_integral, x, y):
     y2 = _integral_matching_stretch(x, y, expected_integral)
-    stretched_integral = np.trapz(y2, x)
+    stretched_integral = np.sum(trapezoid_integral(x, y2))
 
     # import matplotlib.pyplot as plt
     # fig, ax = plt.subplots()
@@ -40,7 +40,7 @@ def test_integral_matching_stretch_with_missing_x(y):
 
     y2 = _integral_matching_stretch(None, y, integral_value=expected_integral)
     x = np.arange(len(y2))
-    stretched_integral = np.trapz(y2, x)
+    stretched_integral = np.sum(trapezoid_integral(x, y2))
 
     assert stretched_integral == approx(expected_integral)
     assert y2[0] == y[0]
@@ -52,7 +52,7 @@ def test_integral_matching_stretch_with_missing_expected_integral(x, y):
 
     expected_integral = 0
 
-    stretched_integral = np.trapz(y2, x)
+    stretched_integral = np.sum(trapezoid_integral(x, y2))
 
     assert stretched_integral == approx(expected_integral)
     assert y2[0] == y[0]
@@ -61,10 +61,10 @@ def test_integral_matching_stretch_with_missing_expected_integral(x, y):
 
 def get_integrals_based_on_interval_points(x, y, interval_points):
     return [
-        np.trapz(
-            y[interval_points[i] : interval_points[i + 1] + 1],
+        np.sum(trapezoid_integral(
             x[interval_points[i] : interval_points[i + 1] + 1],
-        )
+            y[interval_points[i] : interval_points[i + 1] + 1],
+        ))
         for i in range(len(interval_points) - 1)
     ]
 
