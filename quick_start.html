@@ -7,15 +7,15 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Quick start &mdash; Traffic Weaver  documentation</title>
-      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1" />
-      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
 
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="_static/documentation_options.js?v=5929fcd5"></script>
-      <script src="_static/doctools.js?v=9bcbadda"></script>
-      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
@@ -270,18 +270,18 @@
 <section id="minimal-processing-example">
 <h2>Minimal processing example<a class="headerlink" href="#minimal-processing-example" title="Link to this heading"></a></h2>
 <p>Importing Traffic Weaver.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">traffic_weaver</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">traffic_weaver</span>
 </pre></div>
 </div>
 <p>To obtain the same results, set numpy seed to 0.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># setting random seed to 0</span>
-<span class="kn">from</span> <span class="nn">numpy</span> <span class="kn">import</span> <span class="n">random</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="kn">import</span> <span class="n">random</span>
 <span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>To load one of the local exemplary datasets, use</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># load example dataset containing average measurements over 1 hour</span>
-<span class="n">data</span> <span class="o">=</span> <span class="n">traffic_weaver</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">load_dataset</span><span class="p">(</span><span class="s1">&#39;sandvine_tiktok&#39;</span><span class="p">)</span>
+<span class="n">data</span> <span class="o">=</span> <span class="n">traffic_weaver</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">load_dataset</span><span class="p">(</span><span class="s1">'sandvine_tiktok'</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">T</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -323,32 +323,32 @@ the latter one spline function created based on those points and allow to sample
 </pre></div>
 </div>
 <p>To visualize time series, matplotlib library is required.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">matplotlib.pyplot</span> <span class="k">as</span> <span class="nn">plt</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 
 <span class="c1"># plot original signal</span>
 <span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">nrows</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">ncols</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">14</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
-<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="o">*</span><span class="n">wv</span><span class="o">.</span><span class="n">get_original</span><span class="p">(),</span> <span class="n">drawstyle</span><span class="o">=</span><span class="s2">&quot;steps-post&quot;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="o">*</span><span class="n">wv</span><span class="o">.</span><span class="n">get_original</span><span class="p">(),</span> <span class="n">drawstyle</span><span class="o">=</span><span class="s2">"steps-post"</span><span class="p">)</span>
 
 <span class="c1"># plot modified signal</span>
 <span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="o">*</span><span class="n">wv</span><span class="o">.</span><span class="n">get</span><span class="p">())</span>
 
 <span class="c1"># plot averaged signal</span>
 <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">traffic_weaver</span><span class="o">.</span><span class="n">process</span><span class="o">.</span><span class="n">average</span><span class="p">(</span><span class="o">*</span><span class="n">wv</span><span class="o">.</span><span class="n">get</span><span class="p">(),</span> <span class="mi">60</span><span class="p">)</span>
-<span class="n">axes</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">drawstyle</span><span class="o">=</span><span class="s2">&quot;steps-post&quot;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">drawstyle</span><span class="o">=</span><span class="s2">"steps-post"</span><span class="p">)</span>
 
-<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">&quot;a) Original&quot;</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s2">&quot;left&quot;</span><span class="p">)</span>
-<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">&quot;b) Processed&quot;</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s2">&quot;left&quot;</span><span class="p">)</span>
-<span class="n">axes</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">&quot;c) Averaged&quot;</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s2">&quot;left&quot;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"a) Original"</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s2">"left"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"b) Processed"</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s2">"left"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"c) Averaged"</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s2">"left"</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </pre></div>
 </div>
 <p>Above code produces the following figures.</p>
-<a class="reference internal image-reference" href="_images/minimal_processing_example.png"><img alt="Minimal processing example" src="_images/minimal_processing_example.png" style="width: 800px;" />
+<a class="reference internal image-reference" href="_images/minimal_processing_example.png"><img alt="Minimal processing example" src="_images/minimal_processing_example.png" width="800" />
 </a>
 <p>It is possible to check if integrals actually match between original and processed function.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># compare integrals of original and modified signal</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;original function integral=</span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">traffic_weaver</span><span class="o">.</span><span class="n">sorted_array_utils</span><span class="o">.</span><span class="n">integral</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="n">wv</span><span class="o">.</span><span class="n">get_original</span><span class="p">()),</span> <span class="n">method</span><span class="o">=</span><span class="s1">&#39;rectangle&#39;</span><span class="p">))))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;modified function integral=</span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">traffic_weaver</span><span class="o">.</span><span class="n">sorted_array_utils</span><span class="o">.</span><span class="n">integral</span><span class="p">(</span><span class="n">wv</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">wv</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">&#39;trapezoid&#39;</span><span class="p">))))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"original function integral=</span><span class="si">{}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">traffic_weaver</span><span class="o">.</span><span class="n">sorted_array_utils</span><span class="o">.</span><span class="n">integral</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="n">wv</span><span class="o">.</span><span class="n">get_original</span><span class="p">()),</span> <span class="n">method</span><span class="o">=</span><span class="s1">'rectangle'</span><span class="p">))))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"modified function integral=</span><span class="si">{}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">traffic_weaver</span><span class="o">.</span><span class="n">sorted_array_utils</span><span class="o">.</span><span class="n">integral</span><span class="p">(</span><span class="n">wv</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">wv</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">'trapezoid'</span><span class="p">))))</span>
 </pre></div>
 </div>
 <p>Resulting in:</p>
@@ -361,14 +361,14 @@ modified function integral=29.327691841128036
 <section id="further-processing-examples">
 <h2>Further processing examples<a class="headerlink" href="#further-processing-examples" title="Link to this heading"></a></h2>
 <p>Traffic Weaver provides further methods to process time series.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">traffic_weaver</span>
-<span class="kn">import</span> <span class="nn">matplotlib.pyplot</span> <span class="k">as</span> <span class="nn">plt</span>
-<span class="kn">import</span> <span class="nn">math</span>
-<span class="kn">from</span> <span class="nn">numpy</span> <span class="kn">import</span> <span class="n">random</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">traffic_weaver</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="kn">import</span> <span class="n">random</span>
 <span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
 
 <span class="c1"># load example dataset containing average measurements over 1 hour</span>
-<span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">traffic_weaver</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">load_dataset</span><span class="p">(</span><span class="s1">&#39;sandvine_tiktok&#39;</span><span class="p">,</span> <span class="n">unpack_dataset_columns</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">traffic_weaver</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">load_dataset</span><span class="p">(</span><span class="s1">'sandvine_tiktok'</span><span class="p">,</span> <span class="n">unpack_dataset_columns</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
 <span class="n">wv</span> <span class="o">=</span> <span class="n">traffic_weaver</span><span class="o">.</span><span class="n">Weaver</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
 <span class="c1"># add one sample to the end to make it first sample of next day</span>
@@ -384,7 +384,7 @@ modified function integral=29.327691841128036
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="_images/further_processing_example.pdf"><img alt="Further processing example" src="_images/further_processing_example.pdf" style="width: 800px;" />
+<a class="reference internal image-reference" href="_images/further_processing_example.pdf"><img alt="Further processing example" src="_images/further_processing_example.pdf" width="800" />
 </a>
 </section>
 </section>

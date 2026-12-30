@@ -7,15 +7,15 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Using the API &mdash; Traffic Weaver  documentation</title>
-      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1" />
-      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
 
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="_static/documentation_options.js?v=5929fcd5"></script>
-      <script src="_static/doctools.js?v=9bcbadda"></script>
-      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
@@ -261,11 +261,11 @@
   <section id="using-the-api">
 <h1>Using the API<a class="headerlink" href="#using-the-api" title="Link to this heading"></a></h1>
 <p>Presented below examples assume the following imports.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">traffic_weaver.datasets</span> <span class="kn">import</span> <span class="n">load_dataset</span>
-<span class="kn">from</span> <span class="nn">traffic_weaver</span> <span class="kn">import</span> <span class="n">Weaver</span>
-<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">traffic_weaver.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_dataset</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">traffic_weaver</span><span class="w"> </span><span class="kn">import</span> <span class="n">Weaver</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
-<span class="kn">import</span> <span class="nn">matplotlib.pyplot</span> <span class="k">as</span> <span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 </pre></div>
 </div>
 <section id="reading-data">
@@ -278,15 +278,15 @@
 </pre></div>
 </div>
 <p>Reading data from dataset.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">wv</span> <span class="o">=</span> <span class="n">Weaver</span><span class="o">.</span><span class="n">from_2d_array</span><span class="p">(</span><span class="n">load_dataset</span><span class="p">(</span><span class="s1">&#39;sandvine_audio&#39;</span><span class="p">))</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">wv</span> <span class="o">=</span> <span class="n">Weaver</span><span class="o">.</span><span class="n">from_2d_array</span><span class="p">(</span><span class="n">load_dataset</span><span class="p">(</span><span class="s1">'sandvine_audio'</span><span class="p">))</span>
 </pre></div>
 </div>
 <p>Reading data from csv file.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">wv</span> <span class="o">=</span> <span class="n">Weaver</span><span class="o">.</span><span class="n">from_csv</span><span class="p">(</span><span class="s2">&quot;./data.csv&quot;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">wv</span> <span class="o">=</span> <span class="n">Weaver</span><span class="o">.</span><span class="n">from_csv</span><span class="p">(</span><span class="s2">"./data.csv"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>Reading data from pandas.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">pandas</span> <span class="k">as</span> <span class="nn">pd</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>
 <span class="n">wv</span> <span class="o">=</span> <span class="n">Weaver</span><span class="o">.</span><span class="n">from_pandas</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
 </pre></div>
@@ -296,7 +296,7 @@
 <h2>Preprocessing data<a class="headerlink" href="#preprocessing-data" title="Link to this heading"></a></h2>
 <p>AMS-IX weekly dataset contains 8 days of traffic,
 In case 7 days or traffic are needed, it can be achieved by truncating the data.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">wv</span> <span class="o">=</span> <span class="n">Weaver</span><span class="o">.</span><span class="n">from_2d_array</span><span class="p">(</span><span class="n">load_dataset</span><span class="p">(</span><span class="s1">&#39;ams-ix-weekly&#39;</span><span class="p">))</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">wv</span> <span class="o">=</span> <span class="n">Weaver</span><span class="o">.</span><span class="n">from_2d_array</span><span class="p">(</span><span class="n">load_dataset</span><span class="p">(</span><span class="s1">'ams-ix-weekly'</span><span class="p">))</span>
 <span class="n">wv</span><span class="o">.</span><span class="n">truncate</span><span class="p">(</span><span class="n">x_left</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">x_right_ratio</span><span class="o">=</span><span class="mi">7</span><span class="o">/</span><span class="mi">8</span><span class="p">)</span><span class="o">.</span><span class="n">normalize_x</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">7</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -336,16 +336,16 @@ For other function it remains unchanged.
 <span class="c1"># however the dataset is samples with 9977 points.</span>
 <span class="c1"># In case 365 points are needed (one for each day), interpolation can be used.</span>
 
-<span class="n">wv</span> <span class="o">=</span> <span class="n">Weaver</span><span class="o">.</span><span class="n">from_2d_array</span><span class="p">(</span><span class="n">load_dataset</span><span class="p">(</span><span class="s1">&#39;mix-it-milan-yearly&#39;</span><span class="p">))</span>
+<span class="n">wv</span> <span class="o">=</span> <span class="n">Weaver</span><span class="o">.</span><span class="n">from_2d_array</span><span class="p">(</span><span class="n">load_dataset</span><span class="p">(</span><span class="s1">'mix-it-milan-yearly'</span><span class="p">))</span>
 <span class="n">wv</span><span class="o">.</span><span class="n">normalize_x</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">365</span><span class="p">)</span>
 <span class="n">wv</span><span class="o">.</span><span class="n">interpolate</span><span class="p">(</span><span class="mi">365</span><span class="p">)</span>
 <span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
-<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="o">*</span><span class="n">wv</span><span class="o">.</span><span class="n">get</span><span class="p">(),</span> <span class="s1">&#39;.-&#39;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="o">*</span><span class="n">wv</span><span class="o">.</span><span class="n">get</span><span class="p">(),</span> <span class="s1">'.-'</span><span class="p">)</span>
 
 <span class="c1"># exactly same result can be achieved specifying exact points location for interpolation</span>
 <span class="n">wv</span><span class="o">.</span><span class="n">restore_original</span><span class="p">()</span>
 <span class="n">wv</span><span class="o">.</span><span class="n">interpolate</span><span class="p">(</span><span class="n">new_x</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">365</span><span class="p">,</span> <span class="mi">365</span><span class="p">))</span>
-<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="o">*</span><span class="n">wv</span><span class="o">.</span><span class="n">get</span><span class="p">(),</span> <span class="s1">&#39;.-&#39;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="o">*</span><span class="n">wv</span><span class="o">.</span><span class="n">get</span><span class="p">(),</span> <span class="s1">'.-'</span><span class="p">)</span>
 
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </pre></div>
@@ -353,12 +353,12 @@ For other function it remains unchanged.
 </section>
 <section id="repeating">
 <h2>Repeating<a class="headerlink" href="#repeating" title="Link to this heading"></a></h2>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">wv</span> <span class="o">=</span> <span class="n">Weaver</span><span class="o">.</span><span class="n">from_2d_array</span><span class="p">(</span><span class="n">load_dataset</span><span class="p">(</span><span class="s1">&#39;sandvine_tiktok&#39;</span><span class="p">))</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">wv</span> <span class="o">=</span> <span class="n">Weaver</span><span class="o">.</span><span class="n">from_2d_array</span><span class="p">(</span><span class="n">load_dataset</span><span class="p">(</span><span class="s1">'sandvine_tiktok'</span><span class="p">))</span>
 <span class="n">wv</span><span class="o">.</span><span class="n">append_one_sample</span><span class="p">(</span><span class="n">make_periodic</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
-<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="o">*</span><span class="n">wv</span><span class="o">.</span><span class="n">get</span><span class="p">(),</span> <span class="s1">&#39;.-&#39;</span><span class="p">,</span> <span class="n">where</span><span class="o">=</span><span class="s1">&#39;post&#39;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="o">*</span><span class="n">wv</span><span class="o">.</span><span class="n">get</span><span class="p">(),</span> <span class="s1">'.-'</span><span class="p">,</span> <span class="n">where</span><span class="o">=</span><span class="s1">'post'</span><span class="p">)</span>
 <span class="n">wv</span><span class="o">.</span><span class="n">repeat</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
-<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="o">*</span><span class="n">wv</span><span class="o">.</span><span class="n">get</span><span class="p">(),</span> <span class="s1">&#39;.-&#39;</span><span class="p">,</span> <span class="n">where</span><span class="o">=</span><span class="s1">&#39;post&#39;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="o">*</span><span class="n">wv</span><span class="o">.</span><span class="n">get</span><span class="p">(),</span> <span class="s1">'.-'</span><span class="p">,</span> <span class="n">where</span><span class="o">=</span><span class="s1">'post'</span><span class="p">)</span>
 <span class="n">fig</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </pre></div>
 </div>
@@ -392,16 +392,16 @@ in the domain of independent variable, or normalized to the range of [0, 1].</p>
 <p>Recreating from average can be achieved by using one of the strategies specified in
 <a class="reference internal" href="apidocs/traffic_weaver.rfa.html"><span class="doc">rfa</span></a> module. Typically recreation should be followed
 by integral matching to ensure that the integral of the original and recreated signal is similar.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">traffic_weaver.rfa</span> <span class="kn">import</span> <span class="n">LinearFixedRFA</span><span class="p">,</span> <span class="n">ExpAdaptiveRFA</span>
-<span class="n">wv</span> <span class="o">=</span> <span class="n">Weaver</span><span class="o">.</span><span class="n">from_2d_array</span><span class="p">(</span><span class="n">load_dataset</span><span class="p">(</span><span class="s1">&#39;sandvine_tiktok&#39;</span><span class="p">))</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">traffic_weaver.rfa</span><span class="w"> </span><span class="kn">import</span> <span class="n">LinearFixedRFA</span><span class="p">,</span> <span class="n">ExpAdaptiveRFA</span>
+<span class="n">wv</span> <span class="o">=</span> <span class="n">Weaver</span><span class="o">.</span><span class="n">from_2d_array</span><span class="p">(</span><span class="n">load_dataset</span><span class="p">(</span><span class="s1">'sandvine_tiktok'</span><span class="p">))</span>
 
 <span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
-<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="o">*</span><span class="n">wv</span><span class="o">.</span><span class="n">get</span><span class="p">(),</span> <span class="s1">&#39;.-&#39;</span><span class="p">,</span> <span class="n">where</span><span class="o">=</span><span class="s1">&#39;post&#39;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="o">*</span><span class="n">wv</span><span class="o">.</span><span class="n">get</span><span class="p">(),</span> <span class="s1">'.-'</span><span class="p">,</span> <span class="n">where</span><span class="o">=</span><span class="s1">'post'</span><span class="p">)</span>
 <span class="n">wv</span><span class="o">.</span><span class="n">recreate_from_average</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="n">rfa_class</span><span class="o">=</span><span class="n">LinearFixedRFA</span><span class="p">)</span><span class="o">.</span><span class="n">integral_match</span><span class="p">()</span>
-<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="o">*</span><span class="n">wv</span><span class="o">.</span><span class="n">get</span><span class="p">(),</span> <span class="s1">&#39;.-&#39;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="o">*</span><span class="n">wv</span><span class="o">.</span><span class="n">get</span><span class="p">(),</span> <span class="s1">'.-'</span><span class="p">)</span>
 <span class="n">wv</span><span class="o">.</span><span class="n">restore_original</span><span class="p">()</span>
 <span class="n">wv</span><span class="o">.</span><span class="n">recreate_from_average</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="n">rfa_class</span><span class="o">=</span><span class="n">ExpAdaptiveRFA</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span><span class="o">.</span><span class="n">integral_match</span><span class="p">()</span>
-<span class="n">axes</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="o">*</span><span class="n">wv</span><span class="o">.</span><span class="n">get</span><span class="p">(),</span> <span class="s1">&#39;.-&#39;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="o">*</span><span class="n">wv</span><span class="o">.</span><span class="n">get</span><span class="p">(),</span> <span class="s1">'.-'</span><span class="p">)</span>
 <span class="n">fig</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </pre></div>
 </div>
@@ -416,16 +416,16 @@ For original time varying function sampled at different points use
 <cite>reference_function_integral_method=’trapezoid’</cite>.
 For original time varying function that is an averaged function over periods of time use
 <cite>reference_function_integral_method=’rectangular’</cite>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">wv</span> <span class="o">=</span> <span class="n">Weaver</span><span class="o">.</span><span class="n">from_2d_array</span><span class="p">(</span><span class="n">load_dataset</span><span class="p">(</span><span class="s1">&#39;sandvine_tiktok&#39;</span><span class="p">))</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">wv</span> <span class="o">=</span> <span class="n">Weaver</span><span class="o">.</span><span class="n">from_2d_array</span><span class="p">(</span><span class="n">load_dataset</span><span class="p">(</span><span class="s1">'sandvine_tiktok'</span><span class="p">))</span>
 <span class="n">wv</span><span class="o">.</span><span class="n">append_one_sample</span><span class="p">(</span><span class="n">make_periodic</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
-<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="o">*</span><span class="n">wv</span><span class="o">.</span><span class="n">get</span><span class="p">(),</span> <span class="s1">&#39;.-&#39;</span><span class="p">,</span> <span class="n">where</span><span class="o">=</span><span class="s1">&#39;post&#39;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="o">*</span><span class="n">wv</span><span class="o">.</span><span class="n">get</span><span class="p">(),</span> <span class="s1">'.-'</span><span class="p">,</span> <span class="n">where</span><span class="o">=</span><span class="s1">'post'</span><span class="p">)</span>
 <span class="n">wv</span><span class="o">.</span><span class="n">recreate_from_average</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">integral_match</span><span class="p">()</span>
-<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="o">*</span><span class="n">wv</span><span class="o">.</span><span class="n">get</span><span class="p">(),</span> <span class="s1">&#39;.-&#39;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="o">*</span><span class="n">wv</span><span class="o">.</span><span class="n">get</span><span class="p">(),</span> <span class="s1">'.-'</span><span class="p">)</span>
 <span class="n">wv</span><span class="o">.</span><span class="n">restore_original</span><span class="p">()</span>
-<span class="n">axes</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="o">*</span><span class="n">wv</span><span class="o">.</span><span class="n">get</span><span class="p">(),</span> <span class="s1">&#39;.-&#39;</span><span class="p">)</span>
-<span class="n">wv</span><span class="o">.</span><span class="n">recreate_from_average</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">integral_match</span><span class="p">(</span><span class="n">reference_function_integral_method</span><span class="o">=</span><span class="s1">&#39;trapezoid&#39;</span><span class="p">)</span>
-<span class="n">axes</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="o">*</span><span class="n">wv</span><span class="o">.</span><span class="n">get</span><span class="p">(),</span> <span class="s1">&#39;.-&#39;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="o">*</span><span class="n">wv</span><span class="o">.</span><span class="n">get</span><span class="p">(),</span> <span class="s1">'.-'</span><span class="p">)</span>
+<span class="n">wv</span><span class="o">.</span><span class="n">recreate_from_average</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">integral_match</span><span class="p">(</span><span class="n">reference_function_integral_method</span><span class="o">=</span><span class="s1">'trapezoid'</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="o">*</span><span class="n">wv</span><span class="o">.</span><span class="n">get</span><span class="p">(),</span> <span class="s1">'.-'</span><span class="p">)</span>
 <span class="n">fig</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </pre></div>
 </div>
@@ -433,10 +433,10 @@ For original time varying function that is an averaged function over periods of 
 <section id="noising">
 <h2>Noising<a class="headerlink" href="#noising" title="Link to this heading"></a></h2>
 <p>Noise can be added as a fixed signal-to-noise ratio value, or as a changing parameter over time.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">wv</span> <span class="o">=</span> <span class="n">Weaver</span><span class="o">.</span><span class="n">from_2d_array</span><span class="p">(</span><span class="n">load_dataset</span><span class="p">(</span><span class="s1">&#39;sandvine_tiktok&#39;</span><span class="p">))</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">wv</span> <span class="o">=</span> <span class="n">Weaver</span><span class="o">.</span><span class="n">from_2d_array</span><span class="p">(</span><span class="n">load_dataset</span><span class="p">(</span><span class="s1">'sandvine_tiktok'</span><span class="p">))</span>
 <span class="n">wv</span><span class="o">.</span><span class="n">append_one_sample</span><span class="p">(</span><span class="n">make_periodic</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
-<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="o">*</span><span class="n">wv</span><span class="o">.</span><span class="n">get</span><span class="p">(),</span> <span class="s1">&#39;.-&#39;</span><span class="p">,</span> <span class="n">where</span><span class="o">=</span><span class="s1">&#39;post&#39;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="o">*</span><span class="n">wv</span><span class="o">.</span><span class="n">get</span><span class="p">(),</span> <span class="s1">'.-'</span><span class="p">,</span> <span class="n">where</span><span class="o">=</span><span class="s1">'post'</span><span class="p">)</span>
 <span class="n">wv</span><span class="o">.</span><span class="n">repeat</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="o">.</span><span class="n">recreate_from_average</span><span class="p">(</span><span class="mi">20</span><span class="p">)</span><span class="o">.</span><span class="n">integral_match</span><span class="p">()</span>
 <span class="n">wv</span><span class="o">.</span><span class="n">noise</span><span class="p">(</span><span class="mi">20</span><span class="p">)</span>
 <span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="o">*</span><span class="n">wv</span><span class="o">.</span><span class="n">get</span><span class="p">())</span>
@@ -452,10 +452,10 @@ For original time varying function that is an averaged function over periods of 
 <section id="smoothing">
 <h2>Smoothing<a class="headerlink" href="#smoothing" title="Link to this heading"></a></h2>
 <p>Function can be smoothened using spline.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">wv</span> <span class="o">=</span> <span class="n">Weaver</span><span class="o">.</span><span class="n">from_2d_array</span><span class="p">(</span><span class="n">load_dataset</span><span class="p">(</span><span class="s1">&#39;sandvine_tiktok&#39;</span><span class="p">))</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">wv</span> <span class="o">=</span> <span class="n">Weaver</span><span class="o">.</span><span class="n">from_2d_array</span><span class="p">(</span><span class="n">load_dataset</span><span class="p">(</span><span class="s1">'sandvine_tiktok'</span><span class="p">))</span>
 <span class="n">wv</span><span class="o">.</span><span class="n">append_one_sample</span><span class="p">(</span><span class="n">make_periodic</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
-<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="o">*</span><span class="n">wv</span><span class="o">.</span><span class="n">get</span><span class="p">(),</span> <span class="s1">&#39;.-&#39;</span><span class="p">,</span> <span class="n">where</span><span class="o">=</span><span class="s1">&#39;post&#39;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="o">*</span><span class="n">wv</span><span class="o">.</span><span class="n">get</span><span class="p">(),</span> <span class="s1">'.-'</span><span class="p">,</span> <span class="n">where</span><span class="o">=</span><span class="s1">'post'</span><span class="p">)</span>
 <span class="n">wv</span><span class="o">.</span><span class="n">recreate_from_average</span><span class="p">(</span><span class="mi">20</span><span class="p">)</span><span class="o">.</span><span class="n">integral_match</span><span class="p">()</span>
 <span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="o">*</span><span class="n">wv</span><span class="o">.</span><span class="n">get</span><span class="p">())</span>
 <span class="n">wv</span><span class="o">.</span><span class="n">smooth</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>

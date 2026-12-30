@@ -1,0 +1,22 @@
+{
+    "apidocs/traffic_weaver": 0.018,
+    "apidocs/traffic_weaver.datasets": 0.002,
+    "apidocs/traffic_weaver.datasets._ams_ix": 0.107,
+    "apidocs/traffic_weaver.datasets._base": 0.266,
+    "apidocs/traffic_weaver.datasets._ix_br": 0.065,
+    "apidocs/traffic_weaver.datasets._mix_it": 0.057,
+    "apidocs/traffic_weaver.datasets._sandvine": 0.036,
+    "apidocs/traffic_weaver.funfit": 0.029,
+    "apidocs/traffic_weaver.interval": 0.042,
+    "apidocs/traffic_weaver.match": 0.045,
+    "apidocs/traffic_weaver.process": 0.13,
+    "apidocs/traffic_weaver.rfa": 0.116,
+    "apidocs/traffic_weaver.sorted_array_utils": 0.059,
+    "apidocs/traffic_weaver.weaver": 0.146,
+    "datasets": 0.085,
+    "development": 0.003,
+    "index": 0.008,
+    "introduction": 0.018,
+    "quick_start": 0.008,
+    "using_the_api": 0.007
+}
