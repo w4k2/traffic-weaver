@@ -17,7 +17,7 @@ description = "Semi-synthetic time-varrying traffic generator based on averaged 
 readme = "README.md"
 license = { file = "LICENSE" }
 
-requires-python = ">= 3.9"
+requires-python = ">= 3.12"
 
 classifiers = [
     "Development Status :: 3 - Alpha",
